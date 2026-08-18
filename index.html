@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Date? ❤️</title>
+<style>body{margin:0;background:linear-gradient(135deg,#fff5f7,#ffe4ec);font-family:Arial;text-align:center;color:#4b2630}.card{max-width:400px;margin:5vh auto;padding:28px;background:#fff;border-radius:30px;box-shadow:0 20px 50px #81304a30}.s{display:none}.on{display:block}button,input{padding:14px;margin:8px;border-radius:15px;border:2px solid #f1d5dd;font-size:16px}button{font-weight:bold;cursor:pointer}.yes{background:#ef5b83;color:white;border:0}.no{background:#fff0f4;color:#b83c62}.opts{display:grid;grid-template-columns:1fr 1fr}.opt{background:white}.sel{background:#fff0f4;border-color:#ef5b83}.summary{background:#fff4f7;padding:15px;border-radius:18px;text-align:left}</style></head><body><div class="card">
+<section class="s on" id="s1"><div style="font-size:65px">💌</div><h1>Will you go on a date with me? ❤️</h1><button class="yes" onclick="show(2)">YES, I WILL ❤️</button><button class="no" id="no" onclick="run()">NO 😅</button></section>
+<section class="s" id="s2"><div style="font-size:60px">📅</div><h1>Pick our date</h1><input id="date" type="date"><br><button class="yes" onclick="nextDate()">NEXT 💕</button></section>
+<section class="s" id="s3"><h1>What's your vibe?</h1><div class="opts"><button class="opt" onclick="pick(this,'Dinner 🍝')">Dinner 🍝</button><button class="opt" onclick="pick(this,'Coffee ☕')">Coffee ☕</button><button class="opt" onclick="pick(this,'Movie 🎬')">Movie 🎬</button><button class="opt" onclick="pick(this,'Long Drive 🚗')">Long Drive 🚗</button></div><button class="yes" onclick="show(4)">NEXT 💗</button></section>
+<section class="s" id="s4"><h1>What time? 🕐</h1><input id="time" type="time"><br><button class="yes" onclick="review()">SEE MY ANSWER 💌</button></section>
+<section class="s" id="s5"><h1>Our little date plan 🥰</h1><div class="summary">📅 <b>Date:</b> <span id="od"></span><br><br>✨ <b>Vibe:</b> <span id="ov"></span><br><br>🕐 <b>Time:</b> <span id="ot"></span></div><button class="yes" onclick="confirmDate()">CONFIRM ❤️</button><p id="st"></p></section>
+<section class="s" id="s6"><div style="font-size:75px">💖</div><h1>IT'S A DATE!</h1><p>Thank you for saying yes. ❤️</p></section></div>
+<script>
+const WEB_APP_URL="https://script.google.com/macros/s/AKfycbz98J2lKhZ_tAkkhWIX6XfvbHi-7W7VdI7FULGhQkWui0QW4pu1RBy5vLF8BIlNWMFTgQ/exec";let vibe="",id=crypto.randomUUID();
+function show(n){document.querySelectorAll(".s").forEach(x=>x.classList.remove("on"));document.getElementById("s"+n).classList.add("on")}
+function nextDate(){if(!date.value)return alert("Pehle date choose karo ❤️");show(3)}
+function pick(x,v){document.querySelectorAll(".opt").forEach(a=>a.classList.remove("sel"));x.classList.add("sel");vibe=v}
+function review(){if(!time.value)return alert("Time choose karo 😊");if(!vibe)return alert("Vibe select karo ❤️");od.textContent=date.value;ov.textContent=vibe;ot.textContent=time.value;show(5)}
+function run(){let b=document.getElementById("no");b.style.position="fixed";b.style.left=Math.random()*75+10+"%";b.style.top=Math.random()*75+10+"%"}
+async function confirmDate(){if(WEB_APP_URL.includes("PASTE_")){st.textContent="Backend URL abhi set nahi hai.";return}st.textContent="Saving... ❤️";try{await fetch(WEB_APP_URL,{method:"POST",mode:"no-cors",body:JSON.stringify({id:id,answer:"YES",date:date.value,time:time.value,vibe:vibe,submittedAt:new Date().toISOString()})});show(6)}catch(e){st.textContent="Try again.";}}
+</script></body></html>
